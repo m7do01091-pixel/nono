@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملكة قلبي ❤</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Cairo',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:black;
+overflow-x:hidden;
+color:white;
+}
+
+video{
+position:fixed;
+inset:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-5;
+opacity:.25;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:linear-gradient(to bottom,#000000ea,#180012ef,#000000);
+z-index:-4;
+}
+
+.container{
+position:relative;
+z-index:10;
+padding:30px;
+}
+
+/* النجوم */
+
+.stars{
+position:fixed;
+inset:0;
+z-index:-3;
+}
+
+.star{
+position:absolute;
+width:2px;
+height:2px;
+background:white;
+border-radius:50%;
+animation:blink 3s infinite alternate;
+}
+
+@keyframes blink{
+from{opacity:.2;transform:scale(.5)}
+to{opacity:1;transform:scale(1.8)}
+}
+
+/* القلوب */
+
+.hearts span{
+position:fixed;
+bottom:-100px;
+color:#ff4da6;
+animation:float linear infinite;
+opacity:.7;
+text-shadow:0 0 20px #ff0080;
+}
+
+@keyframes float{
+0%{transform:translateY(0) scale(0)}
+100%{transform:translateY(-120vh) scale(2)}
+}
+
+/* التصميم الزجاجي */
+
+.glass{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+border-radius:40px;
+box-shadow:0 0 60px rgba(255,0,128,.2);
+}
+
+/* الهيرو */
+
+.hero{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+position:relative;
+}
+
+.hero h1{
+font-size:160px;
+font-weight:900;
+line-height:1;
+background:linear-gradient(to right,#ffffff,#ff80bf,#ff0080,#ffffff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 50px rgba(255,0,128,.7);
+animation:glow 3s infinite alternate;
+}
+
+@keyframes glow{
+from{filter:drop-shadow(0 0 20px #ff0080)}
+to{filter:drop-shadow(0 0 80px #ff4da6)}
+}
+
+.hero p{
+margin-top:35px;
+max-width:1100px;
+font-size:38px;
+line-height:2.2;
+color:#ffe6f3;
+}
+
+.hero .btns{
+display:flex;
+gap:25px;
+margin-top:50px;
+flex-wrap:wrap;
+justify-content:center;
+}
+
+.hero button{
+padding:20px 60px;
+font-size:26px;
+font-weight:bold;
+border:none;
+border-radius:100px;
+cursor:pointer;
+transition:.5s;
+}
+
+.btn1{
+background:linear-gradient(to right,#ff0080,#ff4da6);
+color:white;
+box-shadow:0 0 40px rgba(255,0,128,.8);
+}
+
+.btn2{
+background:white;
+color:#ff0080;
+}
+
+.hero button:hover{
+transform:scale(1.1);
+}
+
+/* التاريخ */
+
+.birthday{
+padding:70px;
+text-align:center;
+width:92%;
+margin:120px auto 0;
+}
+
+.birthday h2{
+font-size:90px;
+color:#ffb6d9;
+text-shadow:0 0 30px #ff0080;
+}
+
+.birthday p{
+font-size:34px;
+line-height:2.2;
+margin-top:25px;
+color:#ffe6f3;
+}
+
+/* عنوان */
+
+.title{
+text-align:center;
+font-size:90px;
+margin-bottom:70px;
+font-weight:900;
+background:linear-gradient(to right,#fff,#ff7bc2,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 40px #ff0080;
+}
+
+section{
+margin-top:150px;
+}
+
+/* الرسالة */
+
+.letter{
+width:92%;
+margin:auto;
+padding:80px;
+text-align:center;
+}
+
+.letter p{
+font-size:35px;
+line-height:2.5;
+color:#ffe6f3;
+}
+
+/* معلومات */
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+gap:35px;
+width:92%;
+margin:auto;
+}
+
+.info-card{
+padding:45px;
+text-align:center;
+transition:.5s;
+}
+
+.info-card:hover{
+transform:translateY(-15px) scale(1.03);
+box-shadow:0 0 90px rgba(255,0,128,.5);
+}
+
+.info-card h3{
+font-size:40px;
+margin-bottom:20px;
+color:#ffb6d9;
+}
+
+.info-card p{
+font-size:25px;
+line-height:2;
+color:#ffe6f3;
+}
+
+/* الصور */
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:35px;
+width:92%;
+margin:auto;
+}
+
+.card{
+height:520px;
+overflow:hidden;
+position:relative;
+border-radius:40px;
+box-shadow:0 0 50px rgba(255,0,128,.3);
+transition:.7s;
+}
+
+.card:hover{
+transform:translateY(-15px) scale(1.04);
+box-shadow:0 0 100px rgba(255,0,128,.8);
+}
+
+.card img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:1s;
+}
+
+.card:hover img{
+transform:scale(1.2);
+}
+
+.card .text{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+padding:35px;
+background:linear-gradient(to top,#000000f4,transparent);
+font-size:30px;
+font-weight:bold;
+}
+
+/* تايم لاين */
+
+.timeline{
+width:92%;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:40px;
+}
+
+.moment{
+padding:40px;
+position:relative;
+overflow:hidden;
+}
+
+.moment::before{
+content:'';
+position:absolute;
+right:0;
+top:0;
+width:6px;
+height:100%;
+background:#ff0080;
+box-shadow:0 0 20px #ff0080;
+}
+
+.moment h2{
+font-size:40px;
+margin-bottom:20px;
+color:#ffb6d9;
+}
+
+.moment p{
+font-size:26px;
+line-height:2;
+color:#ffe6f3;
+}
+
+/* الأغاني */
+
+.music{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+gap:40px;
+width:92%;
+margin:auto;
+}
+
+.song{
+padding:25px;
+transition:.5s;
+}
+
+.song:hover{
+transform:scale(1.04);
+}
+
+.song iframe{
+width:100%;
+height:320px;
+border:none;
+border-radius:30px;
+}
+
+.song h3{
+text-align:center;
+margin-top:25px;
+font-size:30px;
+color:#ffd4e8;
+}
+
+/* عداد */
+
+.counter{
+width:92%;
+margin:auto;
+padding:70px;
+text-align:center;
+}
+
+.time{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:30px;
+margin-top:50px;
+}
+
+.box{
+width:180px;
+height:180px;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+border-radius:35px;
+background:rgba(255,255,255,.05);
+backdrop-filter:blur(20px);
+box-shadow:0 0 50px rgba(255,0,128,.3);
+}
+
+.box h1{
+font-size:60px;
+color:#ff7bc2;
+}
+
+.box p{
+font-size:24px;
+margin-top:10px;
+}
+
+/* النهاية */
+
+.final{
+padding:180px 20px;
+text-align:center;
+}
+
+.final h1{
+font-size:140px;
+font-weight:900;
+background:linear-gradient(to right,#fff,#ff0080,#fff);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+text-shadow:0 0 50px #ff0080;
+}
+
+.final p{
+font-size:40px;
+line-height:2.5;
+margin-top:40px;
+color:#ffe6f3;
+}
+
+/* responsive */
+
+@media(max-width:768px){
+
+.hero h1,
+.final h1{
+font-size:70px;
+}
+
+.title{
+font-size:45px;
+}
+
+.hero p,
+.letter p,
+.final p,
+.birthday p,
+.moment p{
+font-size:22px;
+}
+
+.birthday h2{
+font-size:50px;
+}
+
+.box{
+width:130px;
+height:130px;
+}
+
+.box h1{
+font-size:40px;
+}
+
+.hero button{
+width:100%;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<video autoplay muted loop>
+<source src="https://cdn.coverr.co/videos/coverr-heart-bokeh-1560083503325?download=1080p" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="stars" id="stars"></div>
+
+<div class="hearts">
+<span style="left:5%;font-size:30px;animation-duration:10s;">❤</span>
+<span style="left:15%;font-size:40px;animation-duration:14s;">❤</span>
+<span style="left:28%;font-size:25px;animation-duration:9s;">❤</span>
+<span style="left:42%;font-size:55px;animation-duration:13s;">❤</span>
+<span style="left:55%;font-size:35px;animation-duration:11s;">❤</span>
+<span style="left:70%;font-size:60px;animation-duration:16s;">❤</span>
+<span style="left:85%;font-size:28px;animation-duration:12s;">❤</span>
+</div>
+
+<div class="container">
+
+<div class="hero">
+<h1>MY LOVE ❤</h1>
+
+<p>
+إنتي أجمل شعور دخل قلبي…
+<br>
+وأجمل ضحكة شافتها عيني…
+<br>
+وأجمل حاجة حصلتلي في حياتي كلها ❤
+</p>
+
+<div class="btns">
+<button class="btn1" onclick="document.getElementById('letter').scrollIntoView()">إدخلي عالمنا ❤</button>
+<button class="btn2" onclick="window.scrollTo(0,document.body.scrollHeight)">النهاية ❤</button>
+</div>
+</div>
+
+<section>
+<div class="birthday glass">
+<h2>09 / 09 / 2009 🎂</h2>
+<p>
+اليوم اللي اتولدت فيه البنت اللي غيرت معنى الحب جوايا…
+<br>
+ومن يومها والدنيا بقت أحلى بوجودها ❤
+</p>
+</div>
+</section>
+
+<section id="letter">
+<h1 class="title">💌 رسالة من قلبي</h1>
+
+<div class="letter glass">
+<p>
+يمكن الكلام ميكفيش يوصف قد إيه بحبك…
+<br>
+بس الحقيقة إنك بقيتي أجمل تفصيلة في أيامي.
+<br>
+كل مرة بشوفك فيها بحس إن قلبي اختارك صح من أول لحظة.
+<br>
+صوتك راحة… ضحكتك حياة… وقربك أمان.
+<br>
+ولو كان الحب له مدينة… فأنتي ملكتها ❤
+<br><br>
+أنا بحب كل حاجة فيكي…
+<br>
+طريقة كلامك… ضحكتك… عيونك… اهتمامك… وجودك.
+<br>
+وبحب حتى الزعل اللي بيجي منك… لأنه منك إنتي.
+<br><br>
+وعد مني ليكي…
+<br>
+إني أفضل أحبك بنفس اللهفة ونفس الشغف طول العمر ❤
+</p>
+</div>
+</section>
+
+<section>
+<h1 class="title">✨ ليه إنتي مختلفة؟</h1>
+
+<div class="info-grid">
+
+<div class="info-card glass">
+<h3>❤ قلبها</h3>
+<p>
+أحن قلب ممكن حد يقابله…
+<br>
+قلب مليان حب واهتمام وراحة.
+</p>
+</div>
+
+<div class="info-card glass">
+<h3>✨ ضحكتها</h3>
+<p>
+ضحكتها لوحدها قادرة تغير يوم كامل…
+<br>
+وتخلي الدنيا كلها أجمل.
+</p>
+</div>
+
+<div class="info-card glass">
+<h3>👑 جمالها</h3>
+<p>
+مش جمال شكل وبس…
+<br>
+جمال روح وقلب وتفاصيل.
+</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<h1 class="title">📸 ملكة الجمال</h1>
+
+<div class="gallery">
+
+<div class="card">
+<img src="C:\Users\ahmed\OneDrive\Pictures\nona\WhatsApp Image 2026-05-18 at 3.3.22 AM.jpeg">
+<div class="text">أجمل عيون ❤</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\ahmed\OneDrive\Pictures\nona\WhatsApp Image 2026-05-18 at 3.83.23 AM.jpeg">
+<div class="text">ضحكتها حياة ✨</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\ahmed\OneDrive\Pictures\nona\WhatsApp Image 2026-05-18 at 3.43.22 AM.jpeg">
+<div class="text">أميرتي 👑</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\ahmed\OneDrive\Pictures\nona\WhatsApp Image 2026-05-18 at 3.43.2 AM.jpeg">
+<div class="text">ملامح تخطف القلب ❤</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\ahmed\OneDrive\Pictures\nona\WhatsApp Image 2026-05-18 at 3.42.23 AM.jpeg">
+<div class="text">أجمل تفاصيل 🌸</div>
+</div>
+
+<div class="card">
+<img src="C:\Users\ahmed\OneDrive\Pictures\nona\WhatsApp Image 2026-05-18 at 7.43.23 AM.jpeg">
+<div class="text">ملكتي للأبد ❤</div>
+</div>
+
+</div>
+</section>
+
+<section>
+<h1 class="title">🕰 أجمل لحظاتنا</h1>
+
+<div class="timeline">
+
+<div class="moment glass">
+<h2>✨ أول مرة شوفتك</h2>
+<p>
+كان يوم عادي جدًا…
+<br>
+لحد ما شفتك وبقى كل شيء مختلف.
+</p>
+</div>
+
+<div class="moment glass">
+<h2>❤ أول ضحكة منك</h2>
+<p>
+ضحكتك وقتها خلت قلبي يدق بطريقة عمري ما حسيتها قبل كده.
+</p>
+</div>
+
+<div class="moment glass">
+<h2>🌸 أول اهتمام</h2>
+<p>
+أول مرة حسيت إن في حد بيسأل عليا بصدق…
+<br>
+عرفت وقتها إنك مختلفة.
+</p>
+</div>
+
+</div>
+</section>
+
+
+<section>
+<h1 class="title">⏳ عداد حبنا</h1>
+
+<div class="counter glass">
+<div class="time">
+
+<div class="box">
+<h1 id="days">0</h1>
+<p>يوم</p>
+</div>
+
+<div class="box">
+<h1 id="hours">0</h1>
+<p>ساعة</p>
+</div>
+
+<div class="box">
+<h1 id="minutes">0</h1>
+<p>دقيقة</p>
+</div>
+
+<div class="box">
+<h1 id="seconds">0</h1>
+<p>ثانية</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<div class="final">
+<h1>I LOVE YOU ❤</h1>
+
+<p>
+ومهما الدنيا تتغير…
+<br>
+هفضل أحبك بنفس القلب…
+<br>
+ونفس اللهفة…
+<br>
+ونفس الشعور اللي حسيت بيه أول مرة شوفتك ❤
+</p>
+</div>
+
+</div>
+
+<script>
+
+const stars = document.getElementById('stars');
+
+for(let i=0;i<250;i++){
+const star = document.createElement('div');
+star.classList.add('star');
+star.style.top = Math.random()*100 + '%';
+star.style.left = Math.random()*100 + '%';
+star.style.animationDuration = Math.random()*3 + 2 + 's';
+stars.appendChild(star);
+}
+
+const startDate = new Date('2022-09-09 00:00:00').getTime();
+
+setInterval(()=>{
+
+const now = new Date().getTime();
+const diff = now - startDate;
+
+const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+
+document.getElementById('days').innerHTML = days;
+document.getElementById('hours').innerHTML = hours;
+document.getElementById('minutes').innerHTML = minutes;
+document.getElementById('seconds').innerHTML = seconds;
+
+},1000)
+
+</script>
+
+</body>
+</html>
